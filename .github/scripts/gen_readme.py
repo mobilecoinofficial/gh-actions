@@ -161,10 +161,13 @@ EXAMPLES = {
         runner: [mco-dev-small-x64, mco-dev-small-arm64]
     runs-on: ${{ matrix.runner }}
     steps:
+    - name: Checkout
+      uses: mobilecoinofficial/gh-actions/checkout@v0
     - name: Docker
       uses: mobilecoinofficial/gh-actions/docker@v0
       with:
         images: ${{ env.DOCKER_ORG }}/${{ env.REPO }}
+        dockerfile: Dockerfile
         save_digest: 'true'
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -253,6 +256,7 @@ EXAMPLES = {
     runs-on: mco-dev-small-x64
     container: mobilecoin/rust-base:latest
     permissions:
+      contents: read
       checks: write
       issues: write
     steps:
