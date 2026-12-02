@@ -6,6 +6,14 @@ inputs:
     description: true. false or recursive
     required: false
     default: 'false'
+  level:
+    description: Report level for reviewdog [info,warning,error]
+    required: false
+    default: 'error'
+  fail_level:
+    description: Fail the step if reviewdog finds an issue at or above this severity [none,any,info,warning,error]
+    required: false
+    default: 'error'
 
 runs:
   using: composite
@@ -18,5 +26,6 @@ runs:
   - name: Run actionlint with reviewdog
     uses: reviewdog/action-actionlint@ae857e78c1b42b3d0a49637181b09d3d56d402b4 # v1.84.1
     with:
-      level: error
+      level: ${{ inputs.level }}
       reporter: github-pr-review
+      fail_level: ${{ inputs.fail_level }}

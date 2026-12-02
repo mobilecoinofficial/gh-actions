@@ -6,6 +6,14 @@ inputs:
     description: true. false or recursive
     required: false
     default: 'false'
+  level:
+    description: Report level for reviewdog [info,warning,error]
+    required: false
+    default: 'error'
+  fail_level:
+    description: Fail the step if reviewdog finds an issue at or above this severity [none,any,info,warning,error]
+    required: false
+    default: 'error'
 
 runs:
   using: composite
@@ -24,7 +32,8 @@ runs:
   - name: Run hadolint with reviewdog
     uses: reviewdog/action-hadolint@a3bc84c51f4ddbcbc5b91d950d0b66c15c88b113 # v1.56.0
     with:
-      level: error
+      level: ${{ inputs.level }}
       reporter: github-pr-review
+      fail_level: ${{ inputs.fail_level }}
       exclude: |
         *.dockerignore
