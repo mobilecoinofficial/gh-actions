@@ -6,6 +6,14 @@ inputs:
     description: true. false or recursive
     required: false
     default: 'false'
+  level:
+    description: Report level for reviewdog [info,warning,error]
+    required: false
+    default: 'error'
+  fail_level:
+    description: Fail the step if reviewdog finds an issue at or above this severity [none,any,info,warning,error]
+    required: false
+    default: 'error'
 
 runs:
   using: composite
@@ -18,6 +26,7 @@ runs:
   - name: golangci-lint
     uses: reviewdog/action-golangci-lint@284129a3ac23bc5d8ac1522e0b6511df74a8836d # v2.10.2
     with:
-      level: error
+      level: ${{ inputs.level }}
       reporter: github-pr-review
+      fail_level: ${{ inputs.fail_level }}
 
