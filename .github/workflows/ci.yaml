@@ -37,14 +37,41 @@ jobs:
         fail_level: error
         reporter: github-pr-review
 
+  readme-check:
+    runs-on: ubuntu-26.04
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Install PyYAML
+      run: |
+        python3 -c 'import yaml' 2>/dev/null || {
+          sudo apt-get update
+          sudo apt-get install -y python3-yaml
+        }
+
+    - name: Check README.md is up to date
+      run: |
+        python3 .github/scripts/gen_readme.py --check
+
   # Have one noop job at the end that passes if all the other checks pass.
   # This is so we can just have one "standard" check to add to the branch protections.
+  # Runs even when a dependency fails: a skipped job counts as passing for a required check.
   workflow-ok:
+    if: always()
     needs:
     - lint-shell
     - lint-actions
+    - readme-check
     runs-on: ubuntu-26.04
     steps:
     - name: All Checks OK!
+      env:
+        RESULTS: ${{ join(needs.*.result, ' ') }}
       run: |
-        true
+        for result in ${RESULTS}; do
+          if [[ "${result}" != "success" ]]; then
+            echo "::error::A required job finished with result: ${result}"
+            exit 1
+          fi
+        done
