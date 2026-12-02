@@ -339,7 +339,7 @@ def cell(text):
     s = str(text).strip()
     if s == "true. false or recursive":
         s = "`true`, `false` or `recursive`"
-    s = codify_vars(s)
+    s = escape_prose(s)
     return s.replace("|", "\\|").replace("\n", " ")
 
 
@@ -347,11 +347,16 @@ VAR = r"(?:\$\{[^}]*\}|\$[A-Za-z_]\w*)"
 VAR_RUN = re.compile(VAR + r"(?:[-_./]?" + VAR + r")*")
 
 
-def codify_vars(s):
-    """Put $VAR / ${var} in code spans so markdown math renderers (KaTeX) leave them alone."""
+def escape_prose(s):
+    """Make description text outside code spans safe to render.
+
+    - Escape < and > so placeholders like <owner>/<repo> aren't read as HTML tags.
+    - Put $VAR / ${var} in code spans so markdown math renderers (KaTeX) leave them alone.
+    """
     parts = s.split("`")
     for i in range(0, len(parts), 2):  # even parts are outside existing code spans
-        parts[i] = VAR_RUN.sub(lambda m: "`" + m.group(0) + "`", parts[i])
+        text = parts[i].replace("<", "&lt;").replace(">", "&gt;")
+        parts[i] = VAR_RUN.sub(lambda m: "`" + m.group(0) + "`", text)
     return "`".join(parts)
 
 

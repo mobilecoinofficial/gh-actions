@@ -207,7 +207,7 @@ Inputs:
 
 | Input | Required | Default | Description |
 | --- | --- | --- | --- |
-| `node-version` | no |  | Version Spec of the version to use. Examples: 12.x, 10.15.1, >=10.15.0. |
+| `node-version` | no |  | Version Spec of the version to use. Examples: 12.x, 10.15.1, &gt;=10.15.0. |
 | `node-version-file` | no |  | File containing the version Spec of the version to use.  Examples: package.json, .nvmrc, .node-version, .tool-versions. |
 | `architecture` | no |  | Target architecture for Node to use. Examples: x86, x64. Will use system architecture by default. |
 | `check-latest` | no | `false` | Set this option if you want the action to check for the latest available version that satisfies the version spec. |
@@ -933,7 +933,7 @@ Wraps [softprops/action-gh-release](https://github.com/softprops/action-gh-relea
 | `prerelease` | no |  | Identify the release as a prerelease. Defaults to false |
 | `files` | no |  | Newline-delimited list of path globs for asset files to upload |
 | `fail_on_unmatched_files` | no |  | Fails if any of the `files` globs match nothing. Defaults to false |
-| `repository` | no |  | Repository to make releases against, in <owner>/<repo> format |
+| `repository` | no |  | Repository to make releases against, in &lt;owner&gt;/&lt;repo&gt; format |
 | `token` | no | `${{ github.token }}` | Authorized secret GitHub Personal Access Token. Defaults to github.token |
 | `target_commitish` | no |  | Commitish value that determines where the Git tag is created from. Can be any branch or commit SHA. |
 | `discussion_category_name` | no |  | If specified, a discussion of the specified category is created and linked to the release. The value must be a category that already exists in the repository. If there is already a discussion linked to the release, this parameter is ignored. |
