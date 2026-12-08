@@ -30,7 +30,7 @@ runs:
       sudo apt-get install -y wget
 
   - name: Run hadolint with reviewdog
-    uses: reviewdog/action-hadolint@a3bc84c51f4ddbcbc5b91d950d0b66c15c88b113 # v1.56.0
+    uses: reviewdog/action-hadolint@a1cdd83bb88786e06c66709a6c7e0862c4ba575e # v1.57.0
     with:
       level: ${{ inputs.level }}
       reporter: github-pr-review
