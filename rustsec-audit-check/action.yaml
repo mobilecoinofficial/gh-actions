@@ -10,6 +10,10 @@ inputs:
   github_token:
     description: GitHub token
     required: true
+  working-directory:
+    description: Directory containing Cargo.lock, relative to the repository root
+    required: false
+    default: .
 
 runs:
   using: composite
@@ -27,3 +31,4 @@ runs:
       uses: rustsec/audit-check@69366f33c96575abad1ee0dba8212993eecbe998 # v2.0.0
       with:
         token: ${{ inputs.github_token }}
+        working-directory: ${{ inputs.working-directory }}
