@@ -796,6 +796,7 @@ Inputs:
 | Input | Required | Default | Description |
 | --- | --- | --- | --- |
 | `github_token` | yes |  | GitHub token |
+| `working-directory` | no | `.` | Directory containing Cargo.lock, relative to the repository root |
 
 Example:
 
