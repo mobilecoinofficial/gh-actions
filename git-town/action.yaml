@@ -15,7 +15,7 @@ runs:
     with:
       submodules: 'false'
   - name: Run git-town
-    uses: git-town/action@670e1f4feb81fdef4226fc09deefe09018eb20d1 # v1.3.3
+    uses: git-town/action@1010ec30e14a90c0caf389184ff0f524fe220936 # v1.3.4
     with:
       main-branch: ${{ inputs.main-branch }}
       skip-single-stacks: true
